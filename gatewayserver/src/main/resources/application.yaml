@@ -13,8 +13,8 @@ spring:
           lower-case-service-id: true
 
       routes:
-        - id: user-service
-          uri: lb://user-service
+        - id: user
+          uri: lb://user
           predicates:
             - Path=/api/users/**
 
