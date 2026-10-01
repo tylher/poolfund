@@ -1,5 +1,5 @@
 server:
-  port:
+  port: 8081
 
 spring:
   application:
@@ -17,8 +17,13 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+jwt:
+  secret: FRzJ/u47jKoLLkyalcl0wvsN6RinUoLBKMSGzmFiSBv8Kg7QhjIjOqtgu0kfpiN2KugtcY3aSnnf87Oi868O8Q==
+  exp: 3600000
+
 eureka:
   client:
-    service-url: http://localhost:8761/eureka
+    service-url:
+      defaultZone: http://localhost:8761/eureka
   instance:
     prefer-ip-address: true

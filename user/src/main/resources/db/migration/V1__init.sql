@@ -5,5 +5,5 @@ CREATE TABLE users(
     password_hash VARCHAR(255) NOT NULL,
     phone_number VARCHAR(20),
     role VARCHAR(20) NOT NULL DEFAULT 'MEMBER',
-    created_at TIMESTAMP NOT NULL DEFAULT now(),
+    created_at TIMESTAMP NOT NULL DEFAULT now()
 );
