@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
@@ -11,4 +12,18 @@ import java.util.UUID;
 public class Circle {
     @Id
     private UUID circeId;
+
+    private CycleType cycleType;
+
+    private BigDecimal targetAmount;
+
+    private BigDecimal contributionAmount;
+
+    private CycleStatus status;
+
+    private CycleFrequency frequency;
+
+    private UUID ownerUserId;
+
+
 }

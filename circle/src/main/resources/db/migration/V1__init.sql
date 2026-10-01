@@ -13,5 +13,11 @@ CREATE TABLE circles(
 )
 
 CREATE TABLE memberships(
-
+    member_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    circle_id UUID REFERENCES circles(circle_id),
+    user_id UUID NOT NULL ,
+    payout_position INT,
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    joined_at TIMESTAMP NOT NULL DEFAULT now(),
+    UNIQUE (circle_id,user_id)
 )
