@@ -31,16 +31,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 filterChain.doFilter(request,response);
                 return;
             }
-
+        String token = authHeader.substring(7);
             try{
-                String token = authHeader.substring(7);
+
                 Claims claims = jwtService.parseAndValidateToken(token);
                 String userId = claims.getSubject();
                 String role = claims.get("role",String.class);
-                var authorities = List.of(new SimpleGrantedAuthority(role));
+                var authorities = List.of(new SimpleGrantedAuthority("ROLE_"+role));
                 var authentication = new UsernamePasswordAuthenticationToken(userId,null,authorities);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
-            }catch (JwtException ex){
+            }catch (JwtException | IllegalArgumentException ex){
                 SecurityContextHolder.clearContext();
             }
 

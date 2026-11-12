@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -21,14 +22,14 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> loginUser(@Valid LoginDto loginDto){
+    public ResponseEntity<AuthResponse> loginUser(@Valid @RequestBody LoginDto loginDto) {
         AuthResponse response = userService.loginUser(loginDto);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<AuthResponse> registerUser(@Valid RegisterDto registerDto){
+    public ResponseEntity<AuthResponse> registerUser(@Valid @RequestBody RegisterDto registerDto) {
         AuthResponse res = userService.signUp(registerDto);
 
         return new ResponseEntity<>(res, HttpStatus.CREATED);

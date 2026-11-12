@@ -3,6 +3,7 @@ package com.poolfund.user.service;
 import com.poolfund.user.dto.AuthResponse;
 import com.poolfund.user.dto.LoginDto;
 import com.poolfund.user.dto.RegisterDto;
+import com.poolfund.user.dto.UserResponse;
 import com.poolfund.user.enums.Role;
 import com.poolfund.user.exception.EmailAlreadyExistException;
 import com.poolfund.user.exception.NotfoundException;
@@ -13,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -33,10 +36,10 @@ public class UserService {
         newUser.setPhoneNumber(registerDto.phoneNumber());
         newUser.setRole(Role.MEMBER);
 
-        userRepository.save(newUser);
+        User saved = userRepository.saveAndFlush(newUser);
 
-        String token = jwtService.generateToken(newUser);
-        return new AuthResponse(token,newUser.getId());
+        String token = jwtService.generateToken(saved);
+        return new AuthResponse(token,saved.getId());
     }
 
     public AuthResponse loginUser(LoginDto loginRequest){
@@ -50,5 +53,13 @@ public class UserService {
         }
         String token  = jwtService.generateToken(savedUser);
         return new AuthResponse(token,savedUser.getId());
+    }
+
+    public UserResponse getUser(UUID id){
+        return userRepository.findById(id).map(
+                (user)-> new UserResponse(user.getId(), user.getEmail(), user.getFullName())
+        ).orElseThrow(
+                ()-> new NotfoundException("User not found: " + id )
+        );
     }
 }

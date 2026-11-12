@@ -5,7 +5,7 @@ spring:
   application:
     name: user
   config:
-    import: optional:configserver:http://localhost:888
+    import: optional:configserver:http://localhost:8888
   datasource:
     url: jdbc:postgresql://localhost:5433/user_db
     username: poolfund

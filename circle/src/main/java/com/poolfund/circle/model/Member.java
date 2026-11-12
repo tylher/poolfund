@@ -28,7 +28,7 @@ public class Member {
     private UUID userId;
 
     @Column(name = "payout_position")
-    private int payoutPosition;
+    private Integer payoutPosition;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

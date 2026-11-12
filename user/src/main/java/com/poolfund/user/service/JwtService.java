@@ -14,15 +14,17 @@ import java.util.Date;
 
 @Service
 public class JwtService {
-    @Value("${jwt.secret}")
-    private String secretKey;
+    private final SecretKey key;
 
-    @Value("${jwt.exp}")
-    private long expInMillis;
+    private final long expInMillis;
+
+    public JwtService(@Value("${jwt.secret}") String secret, @Value("${jwt.exp}") long expInMillis){
+        key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.expInMillis = expInMillis;
+    }
 
 
     public String generateToken(User user){
-       SecretKey key =  Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
        return Jwts.builder()
                .subject(String.valueOf(user.getId()))
                .claim("email",user.getEmail())
@@ -35,7 +37,6 @@ public class JwtService {
 
 
     public Claims parseAndValidateToken(String token){
-        SecretKey key = Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
         return Jwts.parser()
                 .verifyWith(key)
                 .build()

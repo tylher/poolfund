@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .exceptionHandling(ex->ex.authenticationEntryPoint(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth->auth.requestMatchers(
-                        HttpMethod.POST,"/api/users/login","/api/users/register"
+                        HttpMethod.POST,"/api/users/login","/api/users/signup"
                 ).permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .anyRequest().authenticated())
