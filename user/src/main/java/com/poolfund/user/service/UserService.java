@@ -44,7 +44,7 @@ public class UserService {
 
     public AuthResponse loginUser(LoginDto loginRequest){
         User savedUser = userRepository.findByEmail(loginRequest.email()).orElseThrow(
-                ()-> new NotfoundException("User does not exist")
+                ()-> new BadCredentialsException("Invalid username or password")
         );
 
         boolean passwordMatches = passwordEncoder.matches(loginRequest.password(),savedUser.getPasswordHash());
