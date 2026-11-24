@@ -50,6 +50,6 @@ public class UserController {
     @ResponseBody
     @GetMapping("/search-unsafe")
     public List<Map<String, Object>> unsafe(@RequestParam String email){
-        return jdbcTemplate.queryForList("SELECT id , email FROM users WHERE email = '"+ email + "'");
+        return jdbcTemplate.queryForList("SELECT id , email FROM users WHERE email = ?", email );
     }
 }
