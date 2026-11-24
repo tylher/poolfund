@@ -10,10 +10,13 @@ import com.poolfund.user.exception.NotfoundException;
 import com.poolfund.user.model.User;
 import com.poolfund.user.repository.UserRepository;
 import com.poolfund.user.service.JwtService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.UUID;
 
@@ -55,7 +58,7 @@ public class UserService {
         return new AuthResponse(token,savedUser.getId());
     }
 
-    public UserResponse getUser(UUID id){
+    public UserResponse getUser( UUID id){
         return userRepository.findById(id).map(
                 (user)-> new UserResponse(user.getId(), user.getEmail(), user.getFullName())
         ).orElseThrow(

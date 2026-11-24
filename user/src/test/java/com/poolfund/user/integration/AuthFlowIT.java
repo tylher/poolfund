@@ -7,10 +7,12 @@ import com.poolfund.user.model.User;
 import com.poolfund.user.repository.UserRepository;
 import com.poolfund.user.service.JwtService;
 import org.apache.http.HttpHeaders;
+import org.assertj.core.api.AssertionsForClassTypes;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -161,4 +163,22 @@ public class AuthFlowIT extends AbstractIntegrationTest{
 
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "' OR '1'=='1' --",
+            "x'; DROP TABLE users;--",
+            "'UNION SELECT password_hash, id FROM users--"
+    })
+    void findByEmail_treatPayloadsAsPlainText(String payload){
+        User user = new User();
+        user.setEmail("ada@example.com");
+        user.setPhoneNumber("+2348000000000");
+        user.setPasswordHash("hash");
+        user.setFullName("Ada");
+        user.setRole(Role.MEMBER);
+        userRepository.saveAndFlush(user);
+
+        AssertionsForClassTypes.assertThat(userRepository.findByEmail(payload)).isEmpty();
+        AssertionsForClassTypes.assertThat(userRepository.count()).isEqualTo(1);
+    }
 }

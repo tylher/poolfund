@@ -3,12 +3,15 @@ package com.poolfund.user.service;
 import com.poolfund.user.dto.AuthResponse;
 import com.poolfund.user.dto.LoginDto;
 import com.poolfund.user.dto.RegisterDto;
+import com.poolfund.user.enums.Role;
 import com.poolfund.user.exception.EmailAlreadyExistException;
 import com.poolfund.user.model.User;
 import com.poolfund.user.repository.UserRepository;
 import com.poolfund.user.support.TestUsers;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -104,4 +107,6 @@ public class UserServiceTest {
         assertThat(response.userId()).isEqualTo(user.getId());
         assertThat(response.token()).isEqualTo("jwt-token");
     }
+
+
 }

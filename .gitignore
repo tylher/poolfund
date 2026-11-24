@@ -1,0 +1,76 @@
+# Save this as .gitignore in the poolfund repo root.
+# Git applies it to every subfolder (user/, eureka-server/, config-server/, ...).
+
+# ---------- Secrets and local config: never commit ----------
+.env
+.env.*
+!.env.example
+env.properties
+!env.properties.example
+secrets.properties
+!secrets.properties.example
+application-local.yml
+application-local.yaml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
+*.secret.yaml
+kubeconfig*
+
+# ---------- Java / Maven / Gradle ----------
+target/
+*.class
+hs_err_pid*
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---------- IDEs ----------
+.idea/
+*.iml
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.sts4-cache/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---------- Logs and reports ----------
+*.log
+logs/
+*.hprof
+*.sarif
+.scannerwork/
+coverage/
+
+# ---------- Local Docker data ----------
+pgdata/
+postgres-data/
+
+# ---------- Terraform (later weeks) ----------
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+# keep .terraform.lock.hcl committed
+
+# ---------- Frontend (Next.js, if added to this repo) ----------
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+.vercel/

@@ -5,11 +5,14 @@ spring:
   application:
     name: user
   config:
-    import: optional:configserver:http://localhost:8888
+    import:
+      - optional:configserver:http://localhost:8888
+      - file:./env.properties
+
   datasource:
-    url: jdbc:postgresql://localhost:5433/user_db
+    url: jdbc:postgresql://localhost:5433/user_service_db
     username: poolfund
-    password: poolfund
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -18,7 +21,7 @@ spring:
     locations: classpath:db/migration
 
 jwt:
-  secret: FRzJ/u47jKoLLkyalcl0wvsN6RinUoLBKMSGzmFiSBv8Kg7QhjIjOqtgu0kfpiN2KugtcY3aSnnf87Oi868O8Q==
+  secret: ${JWT_SECRET}
   exp: 3600000
 
 eureka:
