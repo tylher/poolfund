@@ -28,3 +28,15 @@ jobs:
       - name: build and test
         working-directory: user
         run: mvn -ntp verify
+
+  docker-build:
+    name: build image (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:[ eurekaserver, configserver, user ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t poolfund/${{ matrix.service }}:ci ./${{matrix.service}}
