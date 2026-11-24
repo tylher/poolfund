@@ -39,4 +39,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build image
-        run: docker build -t poolfund/${{ matrix.service }}:ci ./${{matrix.service}}
+        run: |
+          docker build -t poolfund/${{ matrix.service }}:ci ./${{matrix.service}}
