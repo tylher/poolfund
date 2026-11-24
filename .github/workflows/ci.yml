@@ -35,9 +35,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [ eurekaserver, configserver, user ]
+        service: [ eurekaserver, user ]
     steps:
       - uses: actions/checkout@v4
       - name: Build image
         run: |
           docker build -t poolfund/${{ matrix.service }}:ci ./${{matrix.service}}
+  
+  # static security test for poolfund
+  sast:
+    name: semgrep
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: scan
+        run: semgrep scan --config p/owasp-top-ten --config p/java --error
