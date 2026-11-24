@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service:[ eurekaserver, configserver, user ]
+        service: [ eurekaserver, configserver, user ]
     steps:
       - uses: actions/checkout@v4
       - name: Build image
